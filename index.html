@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anakin Miranda – Resident Physician</title>
+<meta name="claude:search" content="A mobile LinkedIn-style profile page for a resident physician in emergency and trauma medicine, with cover photo, profile picture, Connect and Message buttons, about, experience, honors and awards, education, skills and contact info, plus a bottom tab bar.">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --card:#fff;--gap:#ebe7df;--text:#000;--muted:#666;--line:#e3e0d8;--blue:#2662c4;--field:#e9edf3;--block:#e8e4dc;--block2:#b9b2a1;--block3:#8f8571;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--card:#1b1f23;--gap:#000;--text:#eaeaea;--muted:#9a9fa5;--line:#38434f;--blue:#71a6f5;--field:#2a3138;--block:#2c2f33;--block2:#4a4d52;--block3:#63666b;color-scheme:dark}
+}
+:root[data-theme="dark"]{--card:#1b1f23;--gap:#000;--text:#eaeaea;--muted:#9a9fa5;--line:#38434f;--blue:#71a6f5;--field:#2a3138;--block:#2c2f33;--block2:#4a4d52;--block3:#63666b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--gap);color:var(--text);font:14px/1.4 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:560px;margin:0 auto;background:var(--card);min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--card)}
+.top img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--field);border-radius:6px;padding:6px 10px;color:var(--muted);font-size:14px}
+svg{display:block}
+.cover{height:120px;background:linear-gradient(100deg,#4b5a5e 0%,#5d6e72 45%,#7b8d91 62%,#c5d3d6 78%,#8fa0a4 100%)}
+.head{padding:0 14px 14px;position:relative}
+.avatar{width:104px;height:104px;border-radius:50%;border:3px solid var(--card);object-fit:cover;display:block;margin-top:-52px;background:#ddd}
+.dots{position:absolute;right:12px;top:14px;background:none;border:0;padding:8px;color:var(--text);cursor:pointer}
+h1{font-size:20px;font-weight:600;margin:10px 0 1px;line-height:1.2}
+.headline{margin:0 0 2px;font-size:14px}
+.sub{margin:0;color:var(--muted);font-size:13px}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button.btn{font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:7px 16px;border:1.5px solid var(--blue);background:none;color:var(--blue);cursor:pointer;display:flex;align-items:center;gap:8px}
+button.btn.primary{background:var(--blue);color:var(--card)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+section{background:var(--card);padding:14px 14px;margin-top:8px}
+h2{font-size:17px;font-weight:600;margin:0 0 10px}
+p{margin:0 0 6px}
+.item{display:flex;gap:12px;position:relative}
+.item+.item{margin-top:10px;padding-top:10px}
+.item+.item::before{content:"";position:absolute;top:0;left:52px;right:-14px;height:1px;background:var(--line)}
+.logo{flex:none;width:40px;height:40px;background:var(--block);position:relative;display:grid;place-items:center;color:var(--block3);font-size:20px}
+.logo.ph::before{content:"";position:absolute;right:5px;bottom:0;width:17px;height:28px;background:var(--block2)}
+.logo.ph::after{content:"";position:absolute;left:5px;bottom:0;width:17px;height:13px;background:var(--block3)}
+.item h3{font-size:15px;font-weight:600;margin:0}
+.item .s{margin:0;font-size:13px}
+.item .w{margin:0;font-size:13px;color:var(--muted)}
+.item ul{margin:6px 0 0;padding-left:16px;color:var(--text);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}
+dt{color:var(--muted)}dd{margin:0}dd a{color:var(--blue);text-decoration:none}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav div{max-width:560px;margin:0 auto;display:flex;justify-content:space-around}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);text-decoration:none}
+nav a.on{color:var(--text)}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--card);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav aria-label="Main"><div>
+  <a href="#" class="on"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>Home</a>
+  <a href="#"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6zM17 6a3 3 0 1 1 0 6zM18 14c3 .5 5 2.500 5 6h-4c0-2-.5-4-1-6z"/></svg>My Network</a>
+  <a href="#"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm7 5v3H8v2h3v3h2v-3h3v-2h-3V8z"/></svg>Posts</a>
+  <a href="#"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4l-2 4h16l-2-4V8a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0z"/></svg>Notifications</a>
+  <a href="#"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v4H3V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1zm1 2v1h4V6zM3 14h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>Jobs</a>
+</div></nav>
+<div id="toast" role="status"></div>
+<script>
+// ✏️ Edit this object to change the profile.
+const P = {
+  name: "Anakin Miranda",
+  photo: "data:image/jpeg;base64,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",
+  headline: "Emergency & Trauma Resident Physician at St. Jude’s Medical Center | Magna Cum Laude, BS Human Biology | MD, DLSU-HSI",
+  location: "Quezon City, Philippines",
+  followers: "2,134 followers · 500+ connections",
+  company: "St. Jude’s Medical Center",
+  email: "anakinmiranda@gmail.com",
+  birthday: "June 24",
+  about: [
+    "I am a 26-year-old resident physician at St. Jude’s Medical Center in Quezon City, where I also completed my internship. Most of my work is in the emergency room and on the trauma service, plus daily ward rounds. I finished my full medical training at De La Salle Health Sciences Institute (DLSU-HSI) as a full-ride scholar.",
+    "I graduated Magna Cum Laude from DLSU’s accelerated Human Biology program, with two years of pre-med at Taft and the rest at DLSU-HSI, all on a full scholarship. I care about fast, careful assessment under pressure, clear communication with patients and families, and learning from every case."
+  ],
+  experience: [
+    { org:"St. Jude’s Medical Center", role:"Resident Physician, Emergency & Trauma Service", when:"Jul 2025 – Present · 1 yr 6 mos", where:"Quezon City, Philippines",
+      points:["Assess and stabilize emergency room patients, including trauma, under senior supervision.","Join the trauma team for resuscitation, wound care and coordination with surgery and imaging.","Conduct daily ward rounds, update care plans and hand over patients safely.","Teach incoming interns on ER workflow and patient handovers."] },
+    { org:"St. Jude’s Medical Center", role:"Postgraduate Medical Intern", when:"Jun 2024 – Jun 2025 · 1 yr", where:"Quezon City, Philippines",
+      points:["Rotated through emergency medicine, trauma surgery, internal medicine, pediatrics and OB-GYN, with extra ER and trauma shifts.","Completed a quality-improvement project on shortening patient handover time.","Recognized with four internship awards (see Honors & awards)."] }
+  ],
+  awards: [
+    { title:"Resident of the Quarter, Emergency & Trauma Service", issuer:"St. Jude’s Medical Center", when:"Sep 2026", note:"Recognized by senior physicians and nurses for calm leadership during high-volume ER shifts." },
+    { title:"Intern of the Year", issuer:"St. Jude’s Medical Center", when:"Jun 2025", note:"Top-ranked among the internship batch for clinical performance and professionalism." },
+    { title:"Best Research Presentation, Interns’ Research Forum", issuer:"St. Jude’s Medical Center", when:"Mar 2025", note:"For a case series on early recognition of sepsis in the emergency room." },
+    { title:"Patient Care Excellence Award", issuer:"St. Jude’s Medical Center", when:"Dec 2024", note:"Nominated by patients and nursing staff for compassionate, attentive care." },
+    { title:"Outstanding Intern in Emergency Medicine", issuer:"Department of Emergency Medicine", when:"Sep 2024", note:"Awarded after the emergency room and trauma rotation." },
+    { title:"Best in Emergency Medicine & Trauma", issuer:"DLSU-HSI College of Medicine", when:"May 2024", note:"Top clerkship score in the emergency and trauma block." },
+    { title:"Dean’s Lister, College of Medicine", issuer:"DLSU-HSI", when:"2021 – 2024", note:"Named every year of medical school." },
+    { title:"Academic Excellence Award, Clinical Sciences", issuer:"DLSU-HSI College of Medicine", when:"Apr 2023", note:"Highest standing in the third-year clinical sciences cohort." },
+    { title:"Magna Cum Laude, BS Human Biology", issuer:"De La Salle University", when:"Jun 2024", note:"Graduated with high distinction from the accelerated Human Biology program." },
+    { title:"Best Undergraduate Thesis, Human Biology", issuer:"De La Salle University", when:"Mar 2020", note:"For a thesis on stress response and recovery in injured patients." },
+    { title:"University Full Scholarship", issuer:"De La Salle University", when:"2018 – 2024", note:"Full-ride scholarship held through pre-med at Taft and all of medical school." },
+    { title:"Merit Scholar", issuer:"De La Salle University – Dasmariñas", when:"2012 – 2018", note:"Scholarship for academic merit throughout all 6 years of high school." }
+  ],
+  education: [
+    { org:"De La Salle Health Sciences Institute (DLSU-HSI)", role:"Doctor of Medicine · Accelerated program · Full-ride scholar", when:"2020 – 2024" },
+    { org:"De La Salle University (Taft, Manila)", role:"BS Human Biology, accelerated pre-med · Magna Cum Laude · Full-ride scholar", when:"2018 – 2020" },
+    { org:"De La Salle University – Dasmariñas", role:"High school (6 years) · Merit scholar", when:"2012 – 2018" }
+  ],
+  skills:["Emergency medicine","Trauma care","Patient stabilization","Ward rounds","Clinical assessment","Evidence-based medicine","Case presentation","Patient communication"]
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ph = '<div class="logo ph" aria-hidden="true"></div>';
+
+document.getElementById('app').innerHTML = `
+<div class="top">
+  <img src="${P.photo}" alt="">
+  <div class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="10" cy="10" r="6.500"/><path d="m15 15 6 6"/></svg><span>Search</span></div>
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#6b7580" aria-hidden="true"><path d="M12 3C6.500 3 3 6 3 10c0 2.300 1.200 4.300 3.200 5.600L5 20l4.500-2.300c.8.200 1.600.300 2.500.300 5.500 0 9-3 9-7s-3.500-8-9-8z"/><circle cx="8" cy="10.500" r="1.200" fill="#fff"/><circle cx="12" cy="10.500" r="1.200" fill="#fff"/><circle cx="16" cy="10.500" r="1.200" fill="#fff"/></svg>
+</div>
+<div class="cover"></div>
+<div class="head">
+  <img class="avatar" src="${P.photo}" alt="Photo of ${esc(P.name)}">
+  <button class="dots" aria-label="More"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="20" r="2"/></svg></button>
+  <h1>${esc(P.name)}</h1>
+  <p class="headline">${esc(P.headline)}</p>
+  <p class="sub">DLSU-HSI &nbsp;·&nbsp; ${esc(P.company)}</p>
+  <p class="sub">${esc(P.location)} &nbsp;·&nbsp; 500+ connections</p>
+  <div class="btns">
+    <button class="btn primary" data-msg="Connection request sent to ${esc(P.name)}">Connect</button>
+    <button class="btn" data-msg="Message sent (demo)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>Message</button>
+  </div>
+</div>
+<section><h2>About</h2>${P.about.map(t => `<p>${esc(t)}</p>`).join('')}</section>
+<section><h2>Experience</h2>${P.experience.map(j => `
+  <div class="item">${ph}<div>
+    <h3>${esc(j.role)}</h3><p class="s">${esc(j.org)}</p>
+    <p class="w">${esc(j.when)}</p><p class="w">${esc(j.where)}</p>
+    <ul>${j.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div></div>`).join('')}</section>
+<section><h2>Honors &amp; awards</h2>${P.awards.map(a => `
+  <div class="item"><div class="logo" aria-hidden="true">★</div><div>
+    <h3>${esc(a.title)}</h3><p class="s">${esc(a.issuer)}</p>
+    <p class="w">${esc(a.when)}</p><p class="w" style="color:var(--text)">${esc(a.note)}</p></div></div>`).join('')}</section>
+<section><h2>Education</h2>${P.education.map(e => `
+  <div class="item">${ph}<div>
+    <h3>${esc(e.org)}</h3><p class="s">${esc(e.role)}</p><p class="w">${esc(e.when)}</p></div></div>`).join('')}</section>
+<section><h2>Skills</h2><div class="chips">${P.skills.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div></section>
+<section id="contact"><h2>Contact info</h2>
+  <dl><dt>Email</dt><dd><a href="mailto:${esc(P.email)}">${esc(P.email)}</a></dd>
+  <dt>Birthday</dt><dd>${esc(P.birthday)}</dd>
+  <dt>Location</dt><dd>${esc(P.location)}</dd></dl></section>`;
+
+const toast = document.getElementById('toast');
+function say(t){ toast.textContent = t; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1800); }
+document.querySelectorAll('[data-msg]').forEach(b => b.addEventListener('click', () => say(b.dataset.msg)));
+document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+</script>
+</body>
+</html>
